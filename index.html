@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Dr. Kitti Chiewchan — Academic CV & Research Portfolio</title>
+  <meta name="description" content="Academic CV and Research Portfolio of Dr. Kitti Chiewchan — Multi-Agent Systems, Explainable AI, AI in Education, and Social Impact Evaluation (SROI/CBA).">
+  <style>
+    :root {
+      --bg-light: #f8fafc;
+      --bg-dark: #0f172a;
+      --surface-light: #ffffff;
+      --surface-dark: #1e293b;
+      --text-light: #0f172a;
+      --text-dark: #f1f5f9;
+      --muted-light: #475569;
+      --muted-dark: #94a3b8;
+      --border-light: #e2e8f0;
+      --border-dark: #334155;
+      --accent-light: #1d4ed8;
+      --accent-dark: #60a5fa;
+      --accent-soft-light: #eff6ff;
+      --accent-soft-dark: #1e3a5f;
+      --badge-pub-light: #ecfdf5;
+      --badge-pub-dark: #064e3b;
+      --badge-pub-text-light: #065f46;
+      --badge-pub-text-dark: #6ee7b7;
+      --badge-wip-light: #fffbeb;
+      --badge-wip-dark: #451a03;
+      --badge-wip-text-light: #92400e;
+      --badge-wip-text-dark: #fcd34d;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --text: var(--text-light);
+      --muted: var(--muted-light);
+      --border: var(--border-light);
+      --accent: var(--accent-light);
+      --accent-soft: var(--accent-soft-light);
+      --badge-pub: var(--badge-pub-light);
+      --badge-pub-text: var(--badge-pub-text-light);
+      --badge-wip: var(--badge-wip-light);
+      --badge-wip-text: var(--badge-wip-text-light);
+
+      color-scheme: light dark;
+      accent-color: var(--accent);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --text: var(--text-dark);
+        --muted: var(--muted-dark);
+        --border: var(--border-dark);
+        --accent: var(--accent-dark);
+        --accent-soft: var(--accent-soft-dark);
+        --badge-pub: var(--badge-pub-dark);
+        --badge-pub-text: var(--badge-pub-text-dark);
+        --badge-wip: var(--badge-wip-dark);
+        --badge-wip-text: var(--badge-wip-text-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
+        --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+        --badge-pub: light-dark(var(--badge-pub-light), var(--badge-pub-dark));
+        --badge-pub-text: light-dark(var(--badge-pub-text-light), var(--badge-pub-text-dark));
+        --badge-wip: light-dark(var(--badge-wip-light), var(--badge-wip-dark));
+        --badge-wip-text: light-dark(var(--badge-wip-text-light), var(--badge-wip-text-dark));
+      }
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", "Sarabun", "Noto Sans Thai", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover, a:focus-visible { text-decoration: underline; }
+
+    .container { max-width: 980px; margin: 0 auto; padding: 24px 20px 64px; }
+
+    header.topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    nav.anchors { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.92rem; }
+    .controls { display: flex; gap: 8px; }
+    button.btn {
+      font: inherit;
+      font-size: 0.88rem;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+    button.btn:hover { border-color: var(--accent); }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+    .hero h1 { margin: 0 0 6px; font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.25; }
+    .hero .subtitle { color: var(--muted); font-size: 1.02rem; margin: 0 0 14px; }
+    .meta-links { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 0.92rem; margin: 14px 0 16px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      font-size: 0.82rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    section { margin-top: 32px; }
+    section h2 {
+      font-size: 1.28rem;
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .card h3 { margin: 6px 0; font-size: 1.02rem; }
+    .card p { margin: 0 0 8px; color: var(--muted); font-size: 0.92rem; }
+    .badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .badge.pub { background: var(--badge-pub); color: var(--badge-pub-text); }
+    .badge.wip { background: var(--badge-wip); color: var(--badge-wip-text); }
+
+    .list-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 10px;
+    }
+    .list-item .row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+      font-weight: 600;
+    }
+    .list-item .org { color: var(--muted); font-size: 0.92rem; }
+    .list-item ul { margin: 8px 0 0 18px; padding: 0; font-size: 0.93rem; }
+
+    ol.pubs { padding-left: 20px; margin: 0; }
+    ol.pubs li { margin-bottom: 10px; font-size: 0.95rem; }
+
+    footer {
+      margin-top: 44px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    [data-lang="th"] .lang-en { display: none; }
+    [data-lang="en"] .lang-th { display: none; }
+
+    @media print {
+      header.topbar, .controls { display: none !important; }
+      body { background: #fff; color: #000; }
+      .hero, .card, .list-item { border: 1px solid #ccc; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body data-lang="en">
+  <div class="container">
+    <header class="topbar">
+      <nav class="anchors" aria-label="Section navigation">
+        <a href="#projects"><span class="lang-en">Projects &amp; Tools</span><span class="lang-th">ผลงานและเครื่องมือ</span></a>
+        <a href="#publications"><span class="lang-en">Publications</span><span class="lang-th">ผลงานตีพิมพ์</span></a>
+        <a href="#experience"><span class="lang-en">Experience</span><span class="lang-th">ประสบการณ์</span></a>
+        <a href="#education"><span class="lang-en">Education</span><span class="lang-th">การศึกษา</span></a>
+        <a href="#grants"><span class="lang-en">Grants</span><span class="lang-th">ทุนวิจัย</span></a>
+      </nav>
+      <div class="controls">
+        <button class="btn" id="langToggle" type="button">ภาษาไทย / EN</button>
+        <button class="btn" type="button" onclick="window.print()">Print / PDF</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" style="margin-top:0">
+        <h1>
+          <span class="lang-en">Dr. Kitti Chiewchan</span>
+          <span class="lang-th">ดร.กิตติ เชี่ยวชาญ (Dr. Kitti Chiewchan)</span>
+        </h1>
+        <p class="subtitle">
+          <span class="lang-en">Lecturer in Computer Education (Faculty of Education) &amp; Deputy Director, Office of Computer Center · Bansomdejchaopraya Rajabhat University (BSRU)</span>
+          <span class="lang-th">อาจารย์ประจำสาขาวิชาคอมพิวเตอร์ศึกษา คณะครุศาสตร์ และรองผู้อำนวยการสำนักคอมพิวเตอร์ · มหาวิทยาลัยราชภัฏบ้านสมเด็จเจ้าพระยา</span>
+        </p>
+        <p>
+          <span class="lang-en">Ph.D. in Computer Science with 15+ years in higher education, international postdoctoral research (UK &amp; NZ), and university IT leadership. Focused on Multi-Agent Systems, Explainable AI, AI in Education, and Social Impact Evaluation (SROI/CBA).</span>
+          <span class="lang-th">วุฒิปริญญาเอกวิทยาการคอมพิวเตอร์ ประสบการณ์ในสถาบันอุดมศึกษากว่า 15 ปี ทั้งงานสอน วิจัยระดับนานาชาติ (นิวซีแลนด์และสหราชอาณาจักร) และงานบริหารสำนักคอมพิวเตอร์ เชี่ยวชาญด้านระบบหลายตัวแทน (MAS), Explainable AI, AI เพื่อการศึกษา และการประเมินผลตอบแทนทางสังคม (SROI/CBA)</span>
+        </p>
+        <div class="meta-links">
+          <a href="mailto:kitti.ch@bsru.ac.th">kitti.ch@bsru.ac.th</a>
+          <a href="https://orcid.org/0000-0002-2335-7905" target="_blank" rel="noopener">ORCID: 0000-0002-2335-7905</a>
+          <span>Scopus ID: 57203861768</span>
+          <a href="https://github.com/nagasu529" target="_blank" rel="noopener">GitHub: @nagasu529</a>
+        </div>
+        <div class="chips">
+          <span class="chip">Multi-Agent Systems</span>
+          <span class="chip">Explainable AI (XAI)</span>
+          <span class="chip">AI in Education</span>
+          <span class="chip">SROI &amp; CBA Evaluation</span>
+          <span class="chip">Socio-Economic ML (TVSEP)</span>
+        </div>
+      </section>
+
+      <section id="projects">
+        <h2>
+          <span class="lang-en">Live Tools, Open-Source &amp; Active Research Systems</span>
+          <span class="lang-th">เครื่องมือออนไลน์ โค้ดสาธารณะ และระบบวิจัยที่กำลังพัฒนา</span>
+        </h2>
+        <div class="grid">
+          <article class="card">
+            <span class="badge pub">Public Web App</span>
+            <h3>SROI Decision Support System (v4.2)</h3>
+            <p>
+              <span class="lang-en">Interactive web-based workshop &amp; SROI calculation tool for social impact evaluation.</span>
+              <span class="lang-th">เว็บแอปพลิเคชันช่วยคำนวณและออกแบบ Impact Pathway สำหรับการอบรมและประเมินผล SROI</span>
+            </p>
+            <a href="https://nagasu529.github.io/SROI-Workshop/" target="_blank" rel="noopener">Live App ↗</a> ·
+            <a href="https://github.com/nagasu529/SROI-Workshop" target="_blank" rel="noopener">GitHub</a>
+          </article>
+
+          <article class="card">
+            <span class="badge pub">Public · Education AI</span>
+            <h3>AI Persona Classroom Simulator</h3>
+            <p>
+              <span class="lang-en">Role-based LLM learning assistant for hardware &amp; network troubleshooting education (BSRU Case Study 2026).</span>
+              <span class="lang-th">ผู้ช่วยการเรียนรู้ AI แบบกำหนดบทบาทสำหรับฝึกทักษะวิเคราะห์และแก้ปัญหาฮาร์ดแวร์-เครือข่าย</span>
+            </p>
+            <a href="https://github.com/nagasu529/FinalThesis-Education-AI" target="_blank" rel="noopener">GitHub Repository ↗</a>
+          </article>
+
+          <article class="card">
+            <span class="badge pub">Public · Socio-Economic ML</span>
+            <h3>TVSEP &amp; Smart Farmer ML Analytics</h3>
+            <p>
+              <span class="lang-en">Reproducible causal inference (DiD), SHAP explainability, and 10-wave panel data pipelines (Thailand &amp; Vietnam, 2007–2024).</span>
+              <span class="lang-th">ชุดโค้ดวิเคราะห์ข้อมูลแผง 10 รอบ (2007–2024) ด้วย DiD, SHAP และ Machine Learning สำหรับงานวิจัย Smart Farmer และ TVSEP</span>
+            </p>
+            <a href="https://github.com/nagasu529/MLDataAnalytics" target="_blank" rel="noopener">MLDataAnalytics ↗</a> ·
+            <a href="https://github.com/nagasu529/SAR-Framework" target="_blank" rel="noopener">SAR-Framework</a>
+          </article>
+
+          <article class="card">
+            <span class="badge pub">Public · Multi-Agent</span>
+            <h3>Multi-Agent Water &amp; Digital Sandwich</h3>
+            <p>
+              <span class="lang-en">Combinatorial auction water allocation (Ph.D.) and ERP-integrated food supply-chain optimization (UK Postdoc).</span>
+              <span class="lang-th">ระบบจำลองหลายตัวแทนสำหรับการประมูลจัดสรรน้ำ (ป.เอก) และลดของเสียในห่วงโซ่อุปทานอาหาร (Postdoc)</span>
+            </p>
+            <a href="https://github.com/nagasu529/MultiAgent-Water-ER3" target="_blank" rel="noopener">Water MAS ↗</a> ·
+            <a href="https://github.com/nagasu529/DigiSandwich_Release_2" target="_blank" rel="noopener">Digital Sandwich</a>
+          </article>
+
+          <article class="card">
+            <span class="badge pub">Public · Local AI &amp; CBA</span>
+            <h3>Local AI Impact Pathway &amp; CBA Auditor</h3>
+            <p>
+              <span class="lang-en">Privacy-preserving local LLM multi-agent system (CrewAI + Ollama qwen2.5) paired with a deterministic Python CBA engine for auditing ~80 funded research projects.</span>
+              <span class="lang-th">ระบบ Local AI Multi-Agent (CrewAI + Ollama qwen2.5) คู่กับ Python CBA Engine สำหรับอ่านและตรวจประเมิน Impact Pathway/CBA โครงการวิจัย ~80 โครงการในเครื่องโดยไม่ส่งข้อมูลออกนอกองค์กร</span>
+            </p>
+            <a href="https://github.com/nagasu529/AppTechAssertment" target="_blank" rel="noopener">GitHub Repository ↗</a>
+          </article>
+
+          <article class="card">
+            <span class="badge wip">Active · Impact Platform</span>
+            <h3>SIE V2 Social Impact Platform</h3>
+            <p>
+              <span class="lang-en">Full-stack Social Impact Evaluation platform (CodeIgniter 4 / MySQL) with multi-role RDC review and cluster intake workbenches.</span>
+              <span class="lang-th">ออกแบบและพัฒนาระบบประเมินผลกระทบทางสังคม (SIE V2) แบบครบวงจร (CodeIgniter 4 / MySQL) พร้อมเวิร์กโฟลว์ตรวจทานหลายบทบาท</span>
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="badge wip">Active · Q1 Manuscript</span>
+            <h3>TVSEP Farm Exit Prediction (2007–2024)</h3>
+            <p>
+              <span class="lang-en">Tabular ML study distinguishing temporary vs. permanent farm exit across rural Northeast Thailand households (Gate G1).</span>
+              <span class="lang-th">งานวิจัยประยุกต์ AI/ML แยกแยะครัวเรือนที่ออกจากภาคเกษตรชั่วคราวกับถาวรจากข้อมูลแผง TVSEP อีสาน 2007–2024</span>
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="publications">
+        <h2>
+          <span class="lang-en">Publications</span>
+          <span class="lang-th">ผลงานตีพิมพ์ทางวิชาการ</span>
+        </h2>
+        <div class="list-item">
+          <div class="row"><span><span class="lang-en">Peer-Reviewed International Publications</span><span class="lang-th">บทความตีพิมพ์ระดับนานาชาติ (เผยแพร่แล้ว)</span></span><span class="badge pub">Published</span></div>
+          <ol class="pubs" style="margin-top:10px">
+            <li><strong>Chiewchan, K.</strong>, Anthony, P., Birendra, K. C., &amp; Samarasinghe, S. (2022/2023). Water distribution in community irrigation using a multi-agent system. <em>Journal of the Royal Society of New Zealand</em>, 53(1), 6–26. <a href="https://doi.org/10.1080/03036758.2022.2117830" target="_blank" rel="noopener">DOI ↗</a></li>
+            <li><strong>Chiewchan, K.</strong>, Anthony, P., Birendra, K. C., &amp; Samarasinghe, S. (2021). Improving water distribution in a multi-agent system using fixed multiunit first-price sealed-bid auction. <em>Springer SIST</em>, Vol. 241. <a href="https://doi.org/10.1007/978-981-16-2994-5_39" target="_blank" rel="noopener">DOI ↗</a></li>
+            <li><strong>Chiewchan, K.</strong>, Anthony, P., Birendra, K. C., &amp; Samarasinghe, S. (2020). Improving water allocation using multi-agent negotiation mechanisms. <em>Springer SIST</em>, Vol. 148. <a href="https://doi.org/10.1007/978-981-13-8679-4_9" target="_blank" rel="noopener">DOI ↗</a></li>
+            <li><strong>Chiewchan, K.</strong>, Anthony, P., &amp; Samarasinghe, S. (2019). Agent-based irrigation management for mixed-cropping farms. <em>Springer LNEE</em>, Vol. 481. <a href="https://doi.org/10.1007/978-981-13-2622-6_46" target="_blank" rel="noopener">DOI ↗</a></li>
+          </ol>
+        </div>
+
+        <div class="list-item">
+          <div class="row"><span><span class="lang-en">Submitted / Under Review &amp; In Preparation (2026)</span><span class="lang-th">บทความที่ส่งพิจารณา / กำลังเตรียมต้นฉบับ (2569)</span></span><span class="badge wip">Under Review / WIP</span></div>
+          <ul>
+            <li><strong>Chiewchan, K.</strong> &amp; Seneerattanaprayul, J. <em>A Cluster-Conditioned Explainable AI Framework for Interpretable Decision Support: Surrogate Rule Extraction for Agricultural Training Allocation</em> (Submitted, PeerJ).</li>
+            <li>Parsons, S. &amp; <strong>Chiewchan, K.</strong> <em>Machine Learning for Demand Forecasting and Ingredient Stock Optimisation in the Sandwich Retail Industry</em> (Revised V2 Submitted, 2026).</li>
+            <li><strong>Chiewchan, K.</strong> &amp; Chancharoen, T. <em>Enhancing Computer Hardware and Network Problem-Solving Skills Using Role-Based AI Learning Assistants</em> (Submitted, 2026).</li>
+            <li><strong>Chiewchan, K.</strong> <em>Counterfactual Explanations for Personalized Training Recommendations in Smart Agriculture</em> (In Preparation).</li>
+            <li><strong>Chiewchan, K.</strong> <em>Predicting Temporary vs. Permanent Farm Exit in Rural Thailand: Tabular ML on TVSEP Panel Data (2007–2024)</em> (In Preparation).</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="experience">
+        <h2>
+          <span class="lang-en">Academic &amp; Administrative Experience</span>
+          <span class="lang-th">ประสบการณ์การทำงานและตำแหน่งบริหาร</span>
+        </h2>
+        <div class="list-item">
+          <div class="row">
+            <span><span class="lang-en">Deputy Director, Office of Computer Center</span><span class="lang-th">รองผู้อำนวยการสำนักคอมพิวเตอร์</span></span>
+            <span>Jan 2024 – Present</span>
+          </div>
+          <div class="org">Bansomdejchaopraya Rajabhat University (BSRU)</div>
+        </div>
+        <div class="list-item">
+          <div class="row">
+            <span><span class="lang-en">Lecturer, Computer Education Program</span><span class="lang-th">อาจารย์ประจำสาขาวิชาคอมพิวเตอร์ศึกษา คณะครุศาสตร์</span></span>
+            <span>Apr 2011 – Present</span>
+          </div>
+          <div class="org">Faculty of Education, BSRU · Student Teaching Evaluations: 4.24 – 5.00 / 5.00 (2022–2026)</div>
+        </div>
+        <div class="list-item">
+          <div class="row">
+            <span><span class="lang-en">Postdoctoral Research Associate (Agent-Based Modelling)</span><span class="lang-th">นักวิจัยหลังปริญญาเอก (Agent-Based Modelling)</span></span>
+            <span>May 2021 – Aug 2022</span>
+          </div>
+          <div class="org">University of Lincoln, United Kingdom — Digital Sandwich Project</div>
+        </div>
+        <div class="list-item">
+          <div class="row">
+            <span><span class="lang-en">Deputy Director, Office of Arts and Culture</span><span class="lang-th">รองผู้อำนวยการสำนักศิลปะและวัฒนธรรม</span></span>
+            <span>Mar – Nov 2015</span>
+          </div>
+          <div class="org">Bansomdejchaopraya Rajabhat University (BSRU)</div>
+        </div>
+      </section>
+
+      <section id="education">
+        <h2>
+          <span class="lang-en">Education</span>
+          <span class="lang-th">ประวัติการศึกษา</span>
+        </h2>
+        <div class="list-item"><div class="row"><span>Advanced Graduate Diploma in Educational Management &amp; Learning Innovation</span><span>2026</span></div><div class="org">Bansomdejchaopraya Rajabhat University, Thailand</div></div>
+        <div class="list-item"><div class="row"><span>Ph.D. in Computer Science</span><span>2016 – 2021</span></div><div class="org">Lincoln University, Christchurch, New Zealand</div></div>
+        <div class="list-item"><div class="row"><span>M.Eng. in Computer Engineering (Minor: Information Engineering)</span><span>2006 – 2010</span></div><div class="org">Prince of Songkla University (Hat Yai Campus), Thailand</div></div>
+        <div class="list-item"><div class="row"><span>B.Sc. in Statistics</span><span>2001 – 2005</span></div><div class="org">Prince of Songkla University (Hat Yai Campus), Thailand</div></div>
+      </section>
+
+      <section id="grants">
+        <h2>
+          <span class="lang-en">Selected Funded Research Projects</span>
+          <span class="lang-th">โครงการวิจัยและบริการวิชาการที่ได้รับทุน</span>
+        </h2>
+        <div class="list-item">
+          <ul>
+            <li><strong>2025</strong> — Carbon Connect: Community-Led Low-Carbon Mechanism Around BSRU</li>
+            <li><strong>2025</strong> — Charm of Khlong Bang Luang in Hiran Ruchi: Mon Cultural Market &amp; Three-Season Cuisine</li>
+            <li><strong>2024</strong> — Reviving Mon Songkran Tradition in Hiran Ruchi, Thon Buri Toward Soft Power</li>
+            <li><strong>2023</strong> — Cultural Capital of Three Communities &amp; Three Religions in Kudi Chin Toward Creative Economy</li>
+            <li><strong>2023</strong> — Economic Impact Assessment of the Import and Export Inspection Division (Ministry of Public Health)</li>
+            <li><strong>2013–2014</strong> — 3 National Policy &amp; Feasibility Research Grants funded by Thailand Research Fund (TRF)</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 Dr. Kitti Chiewchan · Bansomdejchaopraya Rajabhat University (BSRU)</span>
+      <span><a href="https://github.com/nagasu529" target="_blank" rel="noopener">github.com/nagasu529</a></span>
+    </footer>
+  </div>
+
+  <script>
+    const btn = document.getElementById('langToggle');
+    btn.addEventListener('click', () => {
+      const next = document.body.dataset.lang === 'en' ? 'th' : 'en';
+      document.body.dataset.lang = next;
+      document.documentElement.lang = next;
+    });
+  </script>
+</body>
+</html>
